@@ -3,126 +3,105 @@
 @plugin "tailwindcss-animate";
 @import "tw-animate-css";
 
+/*
+ * Trinity College Accidentals
+ * Direction: a concert program under chapel lights. Navy ink, cream type, one gold accent.
+ * Redesign pass based on unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+ */
+
 :root {
-  /* Trinity College Accidentals - Dark Mode Enforced */
+  /* Ink ramp, tinted toward Trinity navy */
+  --ink-950: #070a12; /* deepest: nav, footer */
+  --ink-900: #0b101b; /* page */
+  --ink-850: #111827; /* card */
+  --ink-800: #18202f; /* raised: inputs, active rows */
+  --ink-700: #232c3d; /* pressed / strong hairline */
 
-  /* Palette - Text */
-  --text-50: #100a0b;
-  --text-100: #1f1415;
-  --text-200: #3e282a;
-  --text-300: #5d3c40;
-  --text-400: #7c5055;
-  --text-500: #9c636a;
-  --text-600: #af8388;
-  --text-700: #c3a2a6;
-  --text-800: #d7c1c3;
-  --text-900: #ebe0e1;
-  --text-950: #f5eff0;
+  /* Text roles, a little warm like program paper */
+  --paper: #efeae0; /* primary */
+  --paper-2: #b3b2ad; /* secondary */
+  --paper-3: #8b8f98; /* muted: meta, captions */
 
-  /* Palette - Background */
-  --background-50: #160305;
-  --background-100: #2d060a;
-  --background-200: #590d14;
-  --background-300: #86131f;
-  --background-400: #b31929;
-  --background-500: #df2033;
-  --background-600: #e64c5c;
-  --background-700: #ec7985;
-  --background-800: #f2a6ad;
-  --background-900: #f9d2d6;
-  --background-950: #fce9eb;
+  /* One accent: Trinity gold */
+  --gold: #e2b84a;
+  --gold-ink: #d9ad3c; /* gold used as text on ink */
 
-  /* Palette - Primary (formerly Accent - Yellow) */
-  --primary-50: #181402;
-  --primary-100: #302803;
-  --primary-200: #605106;
-  --primary-300: #907909;
-  --primary-400: #c0a20c;
-  --primary-500: #f0ca0f;
-  --primary-600: #f3d53f;
-  --primary-700: #f6df6f;
-  --primary-800: #f9ea9f;
-  --primary-900: #fcf4cf;
-  --primary-950: #fdfae7;
+  --hairline: rgb(239 234 224 / 0.08);
+  --hairline-strong: rgb(239 234 224 / 0.14);
 
-  /* Palette - Secondary (formerly Accent - Blue) */
-  --secondary-50: #0a0b10;
-  --secondary-100: #131520;
-  --secondary-200: #262b40;
-  --secondary-300: #394060;
-  --secondary-400: #4d5680;
-  --secondary-500: #606b9f;
-  --secondary-600: #8089b3;
-  --secondary-700: #9fa6c6;
-  --secondary-800: #bfc4d9;
-  --secondary-900: #dfe1ec;
-  --secondary-950: #eff0f5;
+  --positive: #4cc38a;
+  --negative: #e5484d;
 
-  /* Palette - Accent (formerly Secondary - Red) */
-  --accent-50: #10090a;
-  --accent-100: #211213;
-  --accent-200: #422427;
-  --accent-300: #63363a;
-  --accent-400: #84484d;
-  --accent-500: #a45b61;
-  --accent-600: #b77b80;
-  --accent-700: #c99ca0;
-  --accent-800: #dbbdc0;
-  --accent-900: #eddedf;
-  --accent-950: #f6efef;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Semantic Mappings */
-  --background: var(--background-50);
-  --foreground: var(--text-950);
+  /* Semantic mappings used by the ui/ components */
+  --background: var(--ink-900);
+  --foreground: var(--paper);
 
-  --card: var(--background-100);
-  --card-foreground: var(--text-950);
+  --card: var(--ink-850);
+  --card-foreground: var(--paper);
 
-  --popover: var(--background-50);
-  --popover-foreground: var(--text-950);
+  --popover: var(--ink-850);
+  --popover-foreground: var(--paper);
 
-  --primary: var(--primary-500);
-  --primary-foreground: var(--background-50);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink-950);
 
-  --secondary: var(--secondary-200);
-  --secondary-foreground: var(--secondary-900);
+  --secondary: var(--ink-800);
+  --secondary-foreground: var(--paper);
 
-  --muted: var(--text-100);
-  --muted-foreground: var(--text-900);
+  --muted: var(--ink-950);
+  --muted-foreground: var(--paper-3);
 
-  --accent: var(--accent-200);
-  --accent-foreground: var(--accent-900);
+  --accent: var(--ink-800);
+  --accent-foreground: var(--paper);
 
-  --destructive: #ef4444;
+  --destructive: var(--negative);
   --destructive-foreground: #ffffff;
 
-  --border: var(--text-200);
-  --input: var(--text-200);
-  --ring: var(--primary-500);
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--gold);
 
   --radius: 0.625rem;
 
-  /* Sidebar */
-  --sidebar: var(--background-50);
-  --sidebar-foreground: var(--text-950);
-  --sidebar-primary: var(--primary-500);
-  --sidebar-primary-foreground: var(--primary-950);
-  --sidebar-accent: var(--accent-200);
-  --sidebar-accent-foreground: var(--accent-900);
-  --sidebar-border: var(--text-200);
-  --sidebar-ring: var(--primary-500);
+  --sidebar: var(--ink-950);
+  --sidebar-foreground: var(--paper);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--ink-950);
+  --sidebar-accent: var(--ink-800);
+  --sidebar-accent-foreground: var(--paper);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--gold);
 
-  /* Charts */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --chart-1: var(--gold);
+  --chart-2: var(--paper-2);
+  --chart-3: var(--paper-3);
+  --chart-4: var(--ink-700);
+  --chart-5: var(--ink-800);
 }
 
-@theme {
-  --font-heading: Merriweather, serif;
-  --font-body: "Open Sans", sans-serif;
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-heading: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-850: var(--ink-850);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -164,8 +143,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --color-gold: #f3d84a;
-  --color-navy: #07294b;
+  --ease-out: var(--ease);
 }
 
 @layer base {
@@ -173,16 +151,61 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    background: var(--ink-950);
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-heading;
+  h4 {
+    @apply font-serif font-normal text-paper;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(226 184 74 / 0.3);
+    color: var(--paper);
+  }
+}
+
+/* One entrance per page: a short fade and rise for the main content */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 420ms var(--ease) both;
+}
+.rise-in-2 {
+  animation: rise-in 420ms var(--ease) 60ms both;
+}
+.rise-in-3 {
+  animation: rise-in 420ms var(--ease) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .rise-in-2,
+  .rise-in-3 {
+    animation: none;
   }
 }

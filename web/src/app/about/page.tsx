@@ -1,9 +1,9 @@
-import { Card } from "@/components/ui/card";
 import * as LucideIcons from "lucide-react";
 
 import { getAboutPage } from "@/lib/sanity";
 import { PortableText } from "@portabletext/react";
 import { portableTextComponents } from "@/components/portable-text";
+import { PageHeader } from "@/components/accidental";
 
 export const revalidate = 60;
 
@@ -16,19 +16,19 @@ export default async function AboutPage() {
       {
         title: "Brotherhood",
         description:
-          "We're not just singers—we're brothers who support each other on stage and in life.",
+          "We're not just singers. We're brothers who support each other on stage and off it.",
         icon: "Users",
       },
       {
-        title: "Musical Excellence",
+        title: "Musicianship",
         description:
-          "Our dedication to perfect harmony and innovative arrangements sets us apart.",
+          "Members write most of our arrangements, and we rehearse them until the blend is right.",
         icon: "Music",
       },
       {
-        title: "Storied Tradition",
+        title: "Tradition",
         description:
-          "Decades of performances at Trinity and beyond have built our prestigious reputation.",
+          "Every new class learns the songs the alumni left behind, and adds a few of its own.",
         icon: "Award",
       },
     ],
@@ -48,13 +48,12 @@ export default async function AboutPage() {
   }
 
   return (
-    <section className="py-20 bg-background flex-grow">
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6">
-            {aboutContent.title}
-          </h1>
-          <div className="text-lg leading-relaxed text-foreground/80">
+    <main className="flex-grow">
+      <PageHeader title={aboutContent.title} meta="Est. 1993" />
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
+        <div className="grid gap-12 md:grid-cols-[7fr_5fr] md:gap-16">
+          <div className="max-w-2xl text-lg leading-8 text-paper-2 [&_p:last-child]:mb-0">
             {aboutContent.description ? (
               <PortableText
                 value={aboutContent.description}
@@ -62,43 +61,44 @@ export default async function AboutPage() {
               />
             ) : (
               <p>
-                Since our founding, the Trinity College Accidentals have been
-                more than just a vocal group—we&apos;re a brotherhood bound by
-                our love of music and commitment to excellence. Through
-                generations of performers, we&apos;ve carried forward a
-                tradition of artistry, camaraderie, and unforgettable
-                performances.
+                Since our founding in 1993, the Trinity College Accidentals have
+                been more than a vocal group. We&apos;re a brotherhood held
+                together by the music, and each class hands the songs, the
+                arrangements and the friendships to the next.
               </p>
             )}
           </div>
-        </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
-          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          {aboutContent.values.map((value: any, i: number) => {
-            // Get the icon component from lucide-react based on the icon name
-            const iconName = value.icon || "Users";
-            const IconComponent =
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (LucideIcons as any)[iconName] || (LucideIcons as any).Users;
+          <ul className="border-t border-hairline-strong">
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            {aboutContent.values.map((value: any, i: number) => {
+              const iconName = value.icon || "Users";
+              const IconComponent =
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                (LucideIcons as any)[iconName] || (LucideIcons as any).Users;
 
-            return (
-              <Card
-                key={i}
-                className="p-8 bg-card border-2 border-border hover:border-primary transition-colors"
-              >
-                <IconComponent className="h-12 w-12 text-primary mb-4" />
-                <h3 className="font-serif text-2xl font-bold text-foreground mb-3">
-                  {value.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {value.description}
-                </p>
-              </Card>
-            );
-          })}
+              return (
+                <li
+                  key={i}
+                  className="grid grid-cols-[18px_1fr] gap-x-4 border-b border-hairline py-6"
+                >
+                  <IconComponent
+                    className="mt-1.5 h-[18px] w-[18px] text-paper-3"
+                    strokeWidth={1.5}
+                    aria-hidden
+                  />
+                  <div>
+                    <h2 className="text-xl leading-7">{value.title}</h2>
+                    <p className="mt-1 leading-7 text-paper-2">
+                      {value.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   );
 }

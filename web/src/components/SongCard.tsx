@@ -1,80 +1,71 @@
 import { Song } from "@/lib/sanity";
-import { Music, Play, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-interface SongCardProps {
+interface SongRowProps {
   song: Song;
+  index: number;
 }
 
-export default function SongCard({ song }: SongCardProps) {
-  const CardContent = (
-    <div
-      className={`bg-card rounded-lg p-6 border border-border hover:border-primary transition-all hover:shadow-lg hover:shadow-primary/10 group h-full flex flex-col ${song.recordingUrl ? "cursor-pointer" : ""}`}
-    >
-      <div className="flex items-start justify-between mb-4">
-        <div className="p-3 bg-background rounded-full group-hover:bg-primary/20 transition-colors relative">
-          <Music className="w-6 h-6 text-primary" />
-          {song.recordingUrl && (
-            <div className="absolute -top-1 -right-1 bg-primary rounded-full p-1">
-              <Play className="w-3 h-3 text-primary-foreground fill-current" />
-            </div>
-          )}
-        </div>
-        {song.semesterLearned && (
-          <span className="text-xs font-semibold text-muted-foreground bg-background px-2 py-1 rounded">
-            {song.semesterLearned}
+/** One line of the program: number, title, original artist, credits */
+export default function SongRow({ song, index }: SongRowProps) {
+  const arrangers = song.arrangers?.map((a) => a.name).join(", ");
+  const soloists = song.soloists?.map((s) => s.name).join(", ");
+
+  const content = (
+    <div className="grid grid-cols-[32px_1fr] gap-x-4 gap-y-2 py-5 md:grid-cols-[40px_minmax(0,1fr)_minmax(0,320px)_72px] md:items-baseline md:gap-x-6">
+      <span className="font-mono text-xs tabular-nums text-paper-3">
+        {String(index).padStart(2, "0")}
+      </span>
+
+      <div className="min-w-0">
+        <h3 className="text-xl leading-7 text-paper transition-colors duration-150 group-hover:text-gold-ink">
+          {song.title}
+        </h3>
+        {song.originalArtist && (
+          <p className="text-sm text-paper-3">{song.originalArtist}</p>
+        )}
+      </div>
+
+      <dl className="col-start-2 space-y-0.5 text-sm md:col-start-auto">
+        {arrangers && (
+          <div className="flex gap-2">
+            <dt className="w-12 shrink-0 text-paper-3">Arr.</dt>
+            <dd className="text-paper-2">{arrangers}</dd>
+          </div>
+        )}
+        {soloists && (
+          <div className="flex gap-2">
+            <dt className="w-12 shrink-0 text-paper-3">Solo</dt>
+            <dd className="text-paper-2">{soloists}</dd>
+          </div>
+        )}
+      </dl>
+
+      <span className="col-start-2 md:col-start-auto md:text-right">
+        {song.recordingUrl && (
+          <span className="inline-flex items-center gap-1 text-sm text-paper-2 transition-colors duration-150 group-hover:text-gold-ink">
+            Listen
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
           </span>
         )}
-      </div>
-
-      <div className="flex-grow">
-        <h3 className="text-xl font-serif font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-          {song.title}
-          {song.recordingUrl && (
-            <ExternalLink className="inline-block w-4 h-4 ml-2 opacity-0 group-hover:opacity-100 transition-opacity" />
-          )}
-        </h3>
-
-        {song.originalArtist && (
-          <p className="text-muted-foreground text-sm mb-4">
-            Opb. {song.originalArtist}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-2 border-t border-border pt-4 mt-4">
-        {song.arrangers && song.arrangers.length > 0 && (
-          <div className="text-sm">
-            <span className="text-muted-foreground font-semibold uppercase text-xs tracking-wider">
-              Arranged by
-            </span>
-            <p className="text-foreground/80">
-              {song.arrangers.map((a) => a.name).join(", ")}
-            </p>
-          </div>
-        )}
-
-        {song.soloists && song.soloists.length > 0 && (
-          <div className="text-sm">
-            <span className="text-muted-foreground font-semibold uppercase text-xs tracking-wider">
-              Soloists
-            </span>
-            <p className="text-foreground/80">
-              {song.soloists.map((s) => s.name).join(", ")}
-            </p>
-          </div>
-        )}
-      </div>
+      </span>
     </div>
   );
 
   if (song.recordingUrl) {
     return (
-      <Link href={song.recordingUrl} target="_blank" rel="noopener noreferrer">
-        {CardContent}
-      </Link>
+      <li className="border-b border-hairline last:border-0">
+        <a
+          href={song.recordingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group -mx-3 block rounded-lg px-3 transition-colors duration-150 hover:bg-ink-850"
+        >
+          {content}
+        </a>
+      </li>
     );
   }
 
-  return CardContent;
+  return <li className="border-b border-hairline last:border-0">{content}</li>;
 }

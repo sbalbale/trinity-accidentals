@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -14,100 +15,83 @@ interface MemberCardProps {
   member: Member;
 }
 
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter((p) => /^[A-Za-z]/.test(p) && !p.endsWith("."))
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("");
+}
+
 export default function MemberCard({ member }: MemberCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const facts = [
+    { label: "Voice part", value: member.voicePart },
+    { label: "Class", value: member.gradYear ? `${member.gradYear}` : null },
+    { label: "Major", value: member.major },
+    { label: "Hometown", value: member.hometown },
+  ].filter((f) => f.value);
+
   return (
     <>
-      {/* Card */}
-      <div
+      <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="group cursor-pointer w-full max-w-sm bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors"
+        className="group w-full rounded-2xl text-left"
       >
-        {/* Image */}
-        <div className="relative w-full h-48 md:h-64">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-hairline bg-ink-850">
           {member.image ? (
             <Image
-              src={urlFor(member.image).width(600).height(800).url()}
+              src={urlFor(member.image).width(600).height(750).url()}
               alt={member.name}
               fill
-              className="object-cover"
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              className="object-cover transition-opacity duration-150 group-hover:opacity-90"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-secondary text-muted-foreground">
-              No Image
+            <div className="flex h-full w-full items-center justify-center font-serif text-4xl text-paper-3">
+              {initials(member.name)}
             </div>
           )}
         </div>
-        {/* Details */}
-        <div className="p-4 text-center space-y-2">
-          <h3 className="font-heading text-xl font-bold text-foreground">
+        <div className="px-1 pt-3">
+          <h3 className="text-lg leading-6 text-paper transition-colors duration-150 group-hover:text-gold-ink">
             {member.name}
           </h3>
-          {member.gradYear && (
-            <p className="text-md font-semibold text-muted-foreground">
-              <span className="tracking-wider mr-1">Class of</span>
-              {member.gradYear}
-            </p>
-          )}
-          <p className="font-body text-primary font-semibold text-lg">
+          <p className="mt-0.5 font-mono text-xs text-paper-3">
             {member.voicePart}
+            {member.gradYear ? ` · ’${String(member.gradYear).slice(-2)}` : ""}
           </p>
         </div>
-      </div>
+      </button>
 
-      {/* Modal Dialog for full info */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="bg-card border-primary/20 text-foreground max-w-2xl">
-          <DialogHeader>
-            <DialogTitle className="font-serif text-3xl text-primary mb-4">
+        <DialogContent className="max-w-xl rounded-2xl border-hairline bg-ink-850 p-6 text-paper md:p-8">
+          <DialogHeader className="text-left">
+            <DialogTitle className="font-serif text-3xl font-normal leading-tight">
               {member.name}
             </DialogTitle>
+            <DialogDescription className="sr-only">
+              About {member.name}
+            </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div>
-                <p className="text-muted-foreground uppercase tracking-wider text-xs mb-1">
-                  Voice Part
-                </p>
-                <p className="text-primary font-semibold">{member.voicePart}</p>
+
+          <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-4 text-[15px]">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-sm text-paper-3">{f.label}</dt>
+                <dd className="text-paper">{f.value}</dd>
               </div>
-              {member.gradYear && (
-                <div>
-                  <p className="text-muted-foreground uppercase tracking-wider text-xs mb-1">
-                    Class Year
-                  </p>
-                  <p>{member.gradYear}</p>
-                </div>
-              )}
-              {member.major && (
-                <div>
-                  <p className="text-muted-foreground uppercase tracking-wider text-xs mb-1">
-                    Major
-                  </p>
-                  <p>{member.major}</p>
-                </div>
-              )}
-              {member.hometown && (
-                <div>
-                  <p className="text-muted-foreground uppercase tracking-wider text-xs mb-1">
-                    Hometown
-                  </p>
-                  <p>{member.hometown}</p>
-                </div>
-              )}
-            </div>
-            {member.bio && (
-              <div className="pt-4 border-t border-border">
-                <p className="text-muted-foreground uppercase tracking-wider text-xs mb-2">
-                  Biography
-                </p>
-                <p className="text-foreground/90 leading-relaxed">
-                  {member.bio}
-                </p>
-              </div>
-            )}
-          </div>
+            ))}
+          </dl>
+
+          {member.bio && (
+            <p className="mt-2 border-t border-hairline pt-5 leading-7 text-paper-2">
+              {member.bio}
+            </p>
+          )}
         </DialogContent>
       </Dialog>
     </>

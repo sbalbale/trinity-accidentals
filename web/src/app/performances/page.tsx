@@ -3,145 +3,180 @@ import { getPerformances, Performance, urlFor } from "@/lib/sanity";
 import BookingForm from "@/components/BookingForm";
 import { PortableText } from "@portabletext/react";
 import Image from "next/image";
-import Link from "next/link";
-import { MapPin, Play, ExternalLink } from "lucide-react";
+import { MapPin, ArrowUpRight } from "lucide-react";
+import { PageHeader, Sharp } from "@/components/accidental";
 
 export const revalidate = 60;
 
+const TZ = "America/New_York";
+
+function formatParts(iso: string) {
+  const d = new Date(iso);
+  return {
+    month: d.toLocaleDateString("en-US", { timeZone: TZ, month: "short" }),
+    day: d.toLocaleDateString("en-US", { timeZone: TZ, day: "numeric" }),
+    year: d.toLocaleDateString("en-US", { timeZone: TZ, year: "numeric" }),
+    weekday: d.toLocaleDateString("en-US", { timeZone: TZ, weekday: "short" }),
+    time: d
+      .toLocaleTimeString("en-US", {
+        timeZone: TZ,
+        hour: "numeric",
+        minute: "2-digit",
+      })
+      .toLowerCase(),
+  };
+}
+
+function PerformanceRow({
+  perf,
+  isNext,
+}: {
+  perf: Performance;
+  isNext?: boolean;
+}) {
+  const date = formatParts(perf.date);
+
+  return (
+    <li className="border-b border-hairline last:border-0">
+      <article className="grid grid-cols-[64px_1fr] gap-x-5 gap-y-4 py-8 md:grid-cols-[96px_1fr_200px] md:gap-x-8">
+        {/* Date block */}
+        <div className="pt-1">
+          <p className="font-mono text-xs text-paper-3">
+            {date.weekday} · {date.year}
+          </p>
+          <p className="mt-1 font-serif text-3xl leading-none tabular-nums text-paper">
+            {date.month} {date.day}
+          </p>
+          <p className="mt-2 font-mono text-xs text-paper-3">{date.time}</p>
+        </div>
+
+        <div className="min-w-0">
+          {isNext && (
+            <p className="mb-2 flex items-center gap-2 text-sm text-gold-ink">
+              <Sharp className="h-[12px] w-[9px]" />
+              Next up
+            </p>
+          )}
+          <h3 className="text-2xl leading-8">{perf.title}</h3>
+          {perf.location && (
+            <p className="mt-1 flex items-center gap-2 text-paper-2">
+              <MapPin
+                className="h-4 w-4 shrink-0 text-paper-3"
+                strokeWidth={1.5}
+              />
+              {perf.location}
+            </p>
+          )}
+          {perf.description && (
+            <div className="mt-3 max-w-xl leading-7 text-paper-2 [&_p]:mb-0">
+              <PortableText value={perf.description} />
+            </div>
+          )}
+          {perf.recordingUrl && (
+            <a
+              href={perf.recordingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex h-9 items-center gap-1 rounded-md text-[15px] text-paper transition-colors duration-150 hover:text-gold-ink"
+            >
+              Watch the recording
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+          )}
+        </div>
+
+        {perf.image && (
+          <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-xl border border-hairline bg-ink-850 md:col-span-1">
+            <Image
+              src={urlFor(perf.image).width(600).url()}
+              alt={perf.title}
+              fill
+              sizes="(min-width: 768px) 200px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
+      </article>
+    </li>
+  );
+}
+
+function splitByDate(performances: Performance[]) {
+  const now = Date.now();
+  return {
+    upcoming: performances
+      .filter((p) => new Date(p.date).getTime() >= now)
+      .sort((a, b) => +new Date(a.date) - +new Date(b.date)),
+    past: performances
+      .filter((p) => new Date(p.date).getTime() < now)
+      .sort((a, b) => +new Date(b.date) - +new Date(a.date)),
+  };
+}
+
 export default async function PerformancesPage() {
   let performances: Performance[] = [];
-  let error: string | null = null;
+  let failed = false;
 
   try {
     performances = await getPerformances();
   } catch (e) {
-    error = e instanceof Error ? e.message : "Failed to fetch performances";
+    failed = true;
     console.error("Error fetching performances:", e);
   }
 
+  const { upcoming, past } = splitByDate(performances);
+
   return (
     <main className="flex-grow">
-      {/* Header */}
-      <section className="py-20 bg-background text-foreground">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">
-            Performances
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Catch the Accidentals live in concert or at events around campus.
+      <PageHeader
+        title="Performances"
+        lead="Concerts in the Chapel, shows with visiting groups and events around campus."
+      />
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-20 md:px-8">
+        <h2 className="border-b border-hairline-strong pb-3 text-2xl">
+          Upcoming
+        </h2>
+        {upcoming.length > 0 ? (
+          <ol>
+            {upcoming.map((perf, i) => (
+              <PerformanceRow key={perf._id} perf={perf} isNext={i === 0} />
+            ))}
+          </ol>
+        ) : (
+          <p className="py-8 text-paper-2">
+            {failed
+              ? "The calendar is being updated. Check back soon."
+              : "Nothing on the calendar right now. New dates are announced on Instagram."}
           </p>
-        </div>
-      </section>
+        )}
 
-      {/* Upcoming Performances */}
-      <section className="pb-20 bg-background">
-        <div className="container px-4 mx-auto flex flex-col items-center justify-center">
-          {error && (
-            <div className="text-center p-8 bg-red-900/20 border border-red-500/50 rounded-lg max-w-2xl mx-auto mb-12">
-              <p className="text-red-400 mb-4 font-semibold">
-                Error loading performances: {error}
-              </p>
-            </div>
-          )}
-
-          {!error && performances.length === 0 && (
-            <div className="text-center p-12 bg-card rounded-lg border border-border">
-              <p className="text-xl text-foreground/80">
-                No upcoming performances scheduled at the moment.
-              </p>
-              <p className="mt-2 text-muted-foreground">
-                Check back soon for updates!
-              </p>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 flex items-center justify-center w-full">
-            {performances.map((perf) => {
-              const PerformanceCard = (
-                <div
-                  className={`flex items-center justify-center bg-card rounded-lg overflow-hidden border border-border hover:border-primary transition-colors flex flex-col md:flex-row ${perf.recordingUrl ? "cursor-pointer" : ""}`}
-                >
-                  {perf.image && (
-                    <div className="md:w-1/3 relative h-64 md:h-auto">
-                      <Image
-                        src={urlFor(perf.image).url()}
-                        alt={perf.title}
-                        fill
-                        className="object-cover"
-                      />
-                      {perf.recordingUrl && (
-                        <div className="absolute top-4 right-4 bg-primary rounded-full p-2 shadow-lg">
-                          <Play className="w-5 h-5 text-primary-foreground fill-current" />
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  <div className="p-8 flex-1">
-                    <div className="text-sm font-bold text-primary mb-2 uppercase tracking-wide">
-                      {new Date(perf.date).toLocaleDateString("en-US", {
-                        timeZone: "America/New_York",
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                        hour: "numeric",
-                        minute: "numeric",
-                      })}
-                    </div>
-                    <h3 className="text-2xl font-serif font-bold text-foreground mb-3">
-                      {perf.title}
-                      {perf.recordingUrl && (
-                        <ExternalLink className="inline-block w-4 h-4 ml-2 opacity-70" />
-                      )}
-                    </h3>
-                    <div className="text-muted-foreground mb-4 flex items-center">
-                      <MapPin className="w-4 h-4 mr-2 text-primary" />
-                      {perf.location}
-                    </div>
-                    <div className="prose prose-invert prose-sm max-w-none text-foreground/80">
-                      <PortableText value={perf.description} />
-                    </div>
-                  </div>
-                </div>
-              );
-
-              if (perf.recordingUrl) {
-                return (
-                  <Link
-                    key={perf._id}
-                    href={perf.recordingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full"
-                  >
-                    {PerformanceCard}
-                  </Link>
-                );
-              }
-
-              return (
-                <div key={perf._id} className="w-full">
-                  {PerformanceCard}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Booking Section */}
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Hire Us
+        {past.length > 0 && (
+          <>
+            <h2 className="mt-16 border-b border-hairline-strong pb-3 text-2xl">
+              Past
             </h2>
-            <p className="text-lg text-muted-foreground">
-              Want the Accidentals at your next event? Fill out the form below
-              and we&apos;ll be in touch!
+            <ol className="[&_article]:opacity-80">
+              {past.map((perf) => (
+                <PerformanceRow key={perf._id} perf={perf} />
+              ))}
+            </ol>
+          </>
+        )}
+      </section>
+
+      {/* Booking */}
+      <section id="book" className="border-t border-hairline bg-ink-950">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 md:grid-cols-[5fr_7fr] md:gap-16 md:px-8 md:py-24">
+          <div>
+            <h2 className="text-3xl leading-[1.15] tracking-[-0.02em] md:text-4xl">
+              Hire us
+            </h2>
+            <p className="mt-4 max-w-sm leading-7 text-paper-2">
+              Weddings, alumni events, parties and concerts. Tell us about the
+              event and we&apos;ll get back to you by email.
             </p>
           </div>
-
           <BookingForm />
         </div>
       </section>
