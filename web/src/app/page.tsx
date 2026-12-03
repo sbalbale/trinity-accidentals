@@ -2,14 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Crest } from "@/components/crest";
 
-import { getHomePage, getPerformances, Performance, urlFor } from "@/lib/sanity";
+import {
+  getHomePage,
+  getPerformances,
+  Performance,
+  urlFor,
+} from "@/lib/sanity";
 import { PortableText } from "@portabletext/react";
 import { portableTextComponents } from "@/components/portable-text";
 
 export const revalidate = 60;
-
-const FOUNDED = 1993;
 
 const TZ = "America/New_York";
 
@@ -24,48 +28,31 @@ function pickPerformance(list: Performance[]) {
   return past.length ? { perf: past[0], label: "Most recent" } : null;
 }
 
-function PerformanceCard({ perf, label }: { perf: Performance; label: string }) {
-  const d = new Date(perf.date);
-  const f = (o: Intl.DateTimeFormatOptions) =>
-    d.toLocaleString("en-US", { timeZone: TZ, ...o });
-  return (
-    <div className="rounded-2xl border border-hairline bg-ink-850 p-6">
-      <p className="font-mono text-xs text-paper-3">{label}</p>
-      <div className="mt-4 grid grid-cols-[72px_1fr] gap-5 md:grid-cols-[96px_1fr] md:gap-8">
-        <div>
-          <p className="font-mono text-xs text-paper-3">
-            {f({ weekday: "short" })} · {f({ year: "numeric" })}
-          </p>
-          <p className="mt-1 font-serif text-3xl leading-none tabular-nums">
-            {f({ month: "short" })} {f({ day: "numeric" })}
-          </p>
-          <p className="mt-2 font-mono text-xs text-paper-3">
-            {d
-              .toLocaleTimeString("en-US", {
-                timeZone: TZ,
-                hour: "numeric",
-                minute: "2-digit",
-              })
-              .toLowerCase()}
-          </p>
-        </div>
-        <div>
-          <h3 className="text-2xl leading-8">{perf.title}</h3>
-          {perf.location && <p className="mt-1 text-paper-2">{perf.location}</p>}
-        </div>
-      </div>
-    </div>
-  );
+function formatShow(iso: string) {
+  const d = new Date(iso);
+  return {
+    day: d.toLocaleDateString("en-US", {
+      timeZone: TZ,
+      month: "short",
+      day: "numeric",
+    }),
+    time: d
+      .toLocaleTimeString("en-US", {
+        timeZone: TZ,
+        hour: "numeric",
+        minute: "2-digit",
+      })
+      .toLowerCase(),
+  };
 }
 
 export default async function Home() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let homeContent: any = {
-    heroTitle: "The Trinity College Accidentals",
+    heroTitle: "All-male a cappella at Trinity since 1993",
     heroSubtitle: null,
     featuredTitle: "Hear us live",
     featuredDescription: null,
-    heroImage: null,
     featuredImage: null,
   };
 
@@ -75,7 +62,7 @@ export default async function Home() {
   } catch (e) {
     console.error("Error fetching performances:", e);
   }
-  const featuredPerf = pickPerformance(performances);
+  const show = pickPerformance(performances);
 
   try {
     const fetchedHome = await getHomePage();
@@ -86,104 +73,88 @@ export default async function Home() {
     console.error("Error fetching content:", e);
   }
 
-  const seasons = new Date().getFullYear() - FOUNDED;
-  // The hero carries the photo. If only a featured image is set in the CMS,
-  // it moves up to the hero instead of appearing twice.
-  const heroSource = homeContent.heroImage || homeContent.featuredImage;
-  const heroUrl = heroSource
-    ? urlFor(heroSource).width(2400).quality(80).url()
-    : null;
-  const featuredUrl =
-    homeContent.heroImage && homeContent.featuredImage
-      ? urlFor(homeContent.featuredImage).width(1400).quality(80).url()
-      : null;
+  // A photo is optional; the crest carries the hero
+  const photo = homeContent.featuredImage || homeContent.heroImage;
+  const photoUrl = photo ? urlFor(photo).width(1400).quality(80).url() : null;
+  const when = show ? formatShow(show.perf.date) : null;
 
   return (
     <main className="flex-grow">
-      {/* Hero: the group itself is the visual */}
-      <section
-        className={`relative isolate flex items-end overflow-hidden ${heroUrl ? "min-h-[calc(100svh-4rem)]" : "min-h-[70svh]"}`}
-      >
-        {heroUrl && (
-          <>
-            <Image
-              src={heroUrl}
-              alt="The Accidentals performing"
-              fill
-              priority
-              sizes="100vw"
-              className="-z-20 object-cover object-center"
-            />
-            {/* Fade the photo into the page ink so the text sits on calm space */}
-            <div
-              aria-hidden
-              className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--ink-900)_8%,rgb(11_16_27/0.72)_45%,rgb(11_16_27/0.25)_100%)] md:bg-[linear-gradient(to_right,rgb(11_16_27/0.92)_0%,rgb(11_16_27/0.6)_45%,rgb(11_16_27/0.1)_100%)]"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-[linear-gradient(to_top,var(--ink-900),transparent)]"
-            />
-          </>
-        )}
-
-        <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-32 md:px-8 md:pb-24">
-          <div className="max-w-2xl">
-            <p className="rise-in mb-6 font-mono text-xs text-paper-2">
-              Trinity College · Hartford, Connecticut · Est. {FOUNDED}
-            </p>
-            <h1 className="rise-in text-[44px] leading-[1.04] tracking-[-0.03em] md:text-7xl">
-              {homeContent.heroTitle}
-            </h1>
-            <div className="rise-in-2 mt-6 max-w-xl text-lg leading-7 text-paper-2 md:text-xl md:leading-8 [&_p]:mb-0">
-              {homeContent.heroSubtitle ? (
-                <PortableText
-                  value={homeContent.heroSubtitle}
-                  components={portableTextComponents}
-                />
-              ) : (
-                <p>
-                  Trinity&apos;s all-male a cappella group, singing member
-                  arrangements and alumni classics in the Chapel and wherever
-                  you&apos;ll have us.
-                </p>
-              )}
-            </div>
-            <div className="rise-in-3 mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/contact">Book the Accidentals</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/repertoire">See the repertoire</Link>
-              </Button>
-            </div>
+      {/* Hero: the crest on its maroon field, the same in both themes */}
+      <section className="bg-oxblood text-cream">
+        <div className="mx-auto flex max-w-6xl flex-col items-center px-6 pb-20 pt-10 text-center md:px-8 md:pb-28 md:pt-14">
+          <Crest
+            className="rise-in aspect-[890/740] w-[min(68vw,320px)] text-cream"
+            title="The Accidentals crest: two eighth notes forming an A, with 19 93"
+          />
+          <p className="rise-in mt-6 font-mono text-xs text-cream-3">
+            Trinity College · Hartford, Connecticut
+          </p>
+          <h1 className="rise-in-2 mt-5 max-w-[15ch] text-[40px] leading-[1.02] tracking-[-0.01em] text-cream md:text-[64px]">
+            {homeContent.heroTitle}
+          </h1>
+          <div className="rise-in-2 mx-auto mt-5 max-w-[30rem] text-[17px] leading-7 text-cream-2 md:text-[19px] md:leading-8 [&_p]:mb-0">
+            {homeContent.heroSubtitle ? (
+              <PortableText
+                value={homeContent.heroSubtitle}
+                components={portableTextComponents}
+              />
+            ) : (
+              <p>
+                Member arrangements and alumni classics, in the Chapel and
+                wherever you&apos;ll have us.
+              </p>
+            )}
+          </div>
+          <div className="rise-in-3 mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" variant="gold">
+              <Link href="/contact">Book the Accidentals</Link>
+            </Button>
+            <Button asChild size="lg" variant="onMaroon">
+              <Link href="/repertoire">See the repertoire</Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Since 1993 */}
-      <section className="border-y border-hairline bg-ink-950">
-        <div className="mx-auto grid max-w-6xl gap-6 px-6 py-12 md:grid-cols-[auto_1fr] md:items-center md:gap-16 md:px-8">
-          <p className="font-serif text-6xl leading-none tracking-[-0.03em] text-paper tabular-nums md:text-7xl">
-            {FOUNDED}
-          </p>
-          <p className="max-w-lg text-paper-2">
-            The year the first Accidentals sang together. {seasons} seasons
-            later, the classics the alumni arranged are still in the set, next
-            to new arrangements every semester.
-          </p>
-        </div>
-      </section>
-
-      {/* Featured: performances */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-20 md:px-8 md:py-28">
-        <div
-          className="grid items-center gap-10 md:grid-cols-[5fr_7fr] md:gap-16"
+      {/* Next or most recent show: the hero hands over to the paper */}
+      {show && when && (
+        <section
+          aria-label={show.label}
+          className="border-b border-hairline bg-deep"
         >
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-6 gap-y-2 px-6 py-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center md:grid-cols-[auto_minmax(0,1fr)_auto] md:px-8">
+            <div className="flex items-baseline gap-3">
+              <p className="font-mono text-xs text-fg-3">{show.label}</p>
+              <p className="font-serif text-[34px] font-semibold leading-none tabular-nums">
+                {when.day}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-[22px] leading-tight">{show.perf.title}</h2>
+              <p className="text-fg-2">
+                {[show.perf.location, when.time].filter(Boolean).join(" · ")}
+              </p>
+            </div>
+            <Link
+              href="/performances"
+              className="inline-flex h-10 items-center gap-1.5 font-medium text-link underline-offset-4 hover:underline sm:col-span-2 md:col-span-1"
+            >
+              All performances
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Featured */}
+      <section className="mx-auto w-full max-w-6xl px-6 py-20 md:px-8 md:py-28">
+        <div className="grid items-start gap-10 md:grid-cols-[5fr_7fr] md:gap-16">
+          <h2 className="text-[34px] leading-[1.05] md:text-5xl">
+            {homeContent.featuredTitle}
+          </h2>
           <div>
-            <h2 className="text-3xl leading-[1.15] tracking-[-0.02em] md:text-4xl">
-              {homeContent.featuredTitle}
-            </h2>
-            <div className="mt-4 leading-7 text-paper-2 [&_p:last-child]:mb-0">
+            <div className="max-w-xl text-[17px] leading-7 text-fg-2 [&_p:last-child]:mb-0">
               {homeContent.featuredDescription ? (
                 <PortableText
                   value={homeContent.featuredDescription}
@@ -198,35 +169,26 @@ export default async function Home() {
                 </p>
               )}
             </div>
-            <Link
-              href="/performances"
-              className="group mt-8 inline-flex h-10 items-center gap-2 rounded-md text-[15px] text-paper transition-colors duration-150 hover:text-gold-ink"
-            >
-              Upcoming performances
-              <ArrowRight
-                className="h-4 w-4 text-paper-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-gold-ink"
-                strokeWidth={1.5}
-              />
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link href="/contact">Book the Accidentals</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/auditions">Audition for the group</Link>
+              </Button>
+            </div>
           </div>
 
-          {featuredUrl ? (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-hairline bg-ink-850">
+          {photoUrl && (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-hairline bg-surface md:col-span-2">
               <Image
-                src={featuredUrl}
+                src={photoUrl}
                 alt="The Accidentals in concert"
                 fill
-                sizes="(min-width: 768px) 60vw, 100vw"
+                sizes="(min-width: 1152px) 1088px, 100vw"
                 className="object-cover"
               />
             </div>
-          ) : (
-            featuredPerf && (
-              <PerformanceCard
-                perf={featuredPerf.perf}
-                label={featuredPerf.label}
-              />
-            )
           )}
         </div>
       </section>

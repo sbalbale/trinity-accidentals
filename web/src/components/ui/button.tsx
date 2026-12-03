@@ -10,11 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] hover:bg-[#ebc55e]",
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-accent-hover",
+        /** Gold on the maroon crest field (hero, same in both themes) */
+        gold: "bg-gold text-[#2b120b] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:bg-gold-hover",
+        /** Quiet outline on the maroon crest field */
+        onMaroon:
+          "border border-cream/30 text-cream hover:border-cream/50 hover:bg-cream/10",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "border border-hairline-strong bg-ink-800 text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:bg-ink-700",
+          "border border-hairline-strong bg-surface text-fg hover:bg-raised",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:

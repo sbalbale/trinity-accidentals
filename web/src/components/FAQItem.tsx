@@ -22,12 +22,12 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
         aria-expanded={isOpen}
         aria-controls={panelId}
       >
-        <span className="text-[17px] text-paper transition-colors duration-150 group-hover:text-gold-ink">
+        <span className="text-[17px] text-fg transition-colors duration-150 group-hover:text-link">
           {question}
         </span>
         <ChevronDown
           className={cn(
-            "h-[18px] w-[18px] shrink-0 text-paper-3 transition-transform duration-200 ease-out",
+            "h-[18px] w-[18px] shrink-0 text-fg-3 transition-transform duration-200 ease-out",
             isOpen && "rotate-180"
           )}
           strokeWidth={1.5}
@@ -36,7 +36,7 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
       {isOpen && (
         <div
           id={panelId}
-          className="-mt-1 max-w-2xl pb-5 leading-7 text-paper-2 animate-in fade-in slide-in-from-top-1 duration-200"
+          className="-mt-1 max-w-2xl pb-5 leading-7 text-fg-2 animate-in fade-in slide-in-from-top-1 duration-200"
         >
           {answer}
         </div>

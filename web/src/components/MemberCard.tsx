@@ -41,7 +41,7 @@ export default function MemberCard({ member }: MemberCardProps) {
         onClick={() => setIsOpen(true)}
         className="group w-full rounded-2xl text-left"
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-hairline bg-ink-850">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-hairline bg-surface">
           {member.image ? (
             <Image
               src={urlFor(member.image).width(600).height(750).url()}
@@ -51,16 +51,16 @@ export default function MemberCard({ member }: MemberCardProps) {
               className="object-cover transition-opacity duration-150 group-hover:opacity-90"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center font-serif text-4xl text-paper-3">
+            <div className="flex h-full w-full items-center justify-center font-serif text-4xl font-semibold text-fg-3">
               {initials(member.name)}
             </div>
           )}
         </div>
         <div className="px-1 pt-3">
-          <h3 className="text-lg leading-6 text-paper transition-colors duration-150 group-hover:text-gold-ink">
+          <h3 className="text-xl leading-6 text-fg transition-colors duration-150 group-hover:text-link">
             {member.name}
           </h3>
-          <p className="mt-0.5 font-mono text-xs text-paper-3">
+          <p className="mt-0.5 font-mono text-xs text-fg-3">
             {member.voicePart}
             {member.gradYear ? ` · ’${String(member.gradYear).slice(-2)}` : ""}
           </p>
@@ -68,9 +68,9 @@ export default function MemberCard({ member }: MemberCardProps) {
       </button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-xl rounded-2xl border-hairline bg-ink-850 p-6 text-paper md:p-8">
+        <DialogContent className="max-w-xl rounded-2xl border-hairline bg-surface p-6 text-fg md:p-8">
           <DialogHeader className="text-left">
-            <DialogTitle className="font-serif text-3xl font-normal leading-tight">
+            <DialogTitle className="font-serif text-[34px] font-semibold leading-tight">
               {member.name}
             </DialogTitle>
             <DialogDescription className="sr-only">
@@ -81,14 +81,14 @@ export default function MemberCard({ member }: MemberCardProps) {
           <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-4 text-[15px]">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-sm text-paper-3">{f.label}</dt>
-                <dd className="text-paper">{f.value}</dd>
+                <dt className="text-sm text-fg-3">{f.label}</dt>
+                <dd className="text-fg">{f.value}</dd>
               </div>
             ))}
           </dl>
 
           {member.bio && (
-            <p className="mt-2 border-t border-hairline pt-5 leading-7 text-paper-2">
+            <p className="mt-2 border-t border-hairline pt-5 leading-7 text-fg-2">
               {member.bio}
             </p>
           )}

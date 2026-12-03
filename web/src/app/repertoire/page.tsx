@@ -54,7 +54,7 @@ export default async function RepertoirePage() {
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
         {(failed || songs.length === 0) && (
-          <p className="rounded-xl border border-hairline bg-ink-850 px-6 py-5 text-paper-2">
+          <p className="rounded-xl border border-hairline bg-surface px-6 py-5 text-fg-2">
             The song list is being updated. Check back soon.
           </p>
         )}
@@ -65,12 +65,12 @@ export default async function RepertoirePage() {
               <div className="flex items-baseline justify-between border-b border-hairline-strong pb-3">
                 <h2
                   id={`set-${label}`}
-                  className="flex items-center gap-3 text-2xl"
+                  className="flex items-center gap-3 text-[28px]"
                 >
                   <Sharp className="h-[14px] w-[10px] -translate-y-px" />
                   {label}
                 </h2>
-                <span className="font-mono text-xs tabular-nums text-paper-3">
+                <span className="font-mono text-xs tabular-nums text-fg-3">
                   {list.length} {list.length === 1 ? "song" : "songs"}
                 </span>
               </div>

@@ -35,7 +35,7 @@ export default async function MembersPage() {
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
         {(failed || members.length === 0) && (
-          <p className="rounded-xl border border-hairline bg-ink-850 px-6 py-5 text-paper-2">
+          <p className="rounded-xl border border-hairline bg-surface px-6 py-5 text-fg-2">
             The member list is being updated. Check back soon.
           </p>
         )}

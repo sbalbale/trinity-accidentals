@@ -53,7 +53,7 @@ export default async function AboutPage() {
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
         <div className="grid gap-12 md:grid-cols-[7fr_5fr] md:gap-16">
-          <div className="max-w-2xl text-lg leading-8 text-paper-2 [&_p:last-child]:mb-0">
+          <div className="max-w-2xl text-lg leading-8 text-fg-2 [&_p:last-child]:mb-0">
             {aboutContent.description ? (
               <PortableText
                 value={aboutContent.description}
@@ -83,13 +83,13 @@ export default async function AboutPage() {
                   className="grid grid-cols-[18px_1fr] gap-x-4 border-b border-hairline py-6"
                 >
                   <IconComponent
-                    className="mt-1.5 h-[18px] w-[18px] text-paper-3"
+                    className="mt-1.5 h-[18px] w-[18px] text-fg-3"
                     strokeWidth={1.5}
                     aria-hidden
                   />
                   <div>
-                    <h2 className="text-xl leading-7">{value.title}</h2>
-                    <p className="mt-1 leading-7 text-paper-2">
+                    <h2 className="text-[22px] leading-7">{value.title}</h2>
+                    <p className="mt-1 leading-7 text-fg-2">
                       {value.description}
                     </p>
                   </div>

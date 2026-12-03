@@ -41,34 +41,34 @@ function PerformanceRow({
       <article className="grid grid-cols-[64px_1fr] gap-x-5 gap-y-4 py-8 md:grid-cols-[96px_1fr_200px] md:gap-x-8">
         {/* Date block */}
         <div className="pt-1">
-          <p className="font-mono text-xs text-paper-3">
+          <p className="font-mono text-xs text-fg-3">
             {date.weekday} · {date.year}
           </p>
-          <p className="mt-1 font-serif text-3xl leading-none tabular-nums text-paper">
+          <p className="mt-1 font-serif text-[32px] font-semibold leading-none tabular-nums text-fg">
             {date.month} {date.day}
           </p>
-          <p className="mt-2 font-mono text-xs text-paper-3">{date.time}</p>
+          <p className="mt-2 font-mono text-xs text-fg-3">{date.time}</p>
         </div>
 
         <div className="min-w-0">
           {isNext && (
-            <p className="mb-2 flex items-center gap-2 text-sm text-gold-ink">
+            <p className="mb-2 flex items-center gap-2 text-sm text-link">
               <Sharp className="h-[12px] w-[9px]" />
               Next up
             </p>
           )}
-          <h3 className="text-2xl leading-8">{perf.title}</h3>
+          <h3 className="text-[26px] leading-tight">{perf.title}</h3>
           {perf.location && (
-            <p className="mt-1 flex items-center gap-2 text-paper-2">
+            <p className="mt-1 flex items-center gap-2 text-fg-2">
               <MapPin
-                className="h-4 w-4 shrink-0 text-paper-3"
+                className="h-4 w-4 shrink-0 text-fg-3"
                 strokeWidth={1.5}
               />
               {perf.location}
             </p>
           )}
           {perf.description && (
-            <div className="mt-3 max-w-xl leading-7 text-paper-2 [&_p]:mb-0">
+            <div className="mt-3 max-w-xl leading-7 text-fg-2 [&_p]:mb-0">
               <PortableText value={perf.description} />
             </div>
           )}
@@ -77,7 +77,7 @@ function PerformanceRow({
               href={perf.recordingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex h-9 items-center gap-1 rounded-md text-[15px] text-paper transition-colors duration-150 hover:text-gold-ink"
+              className="mt-4 inline-flex h-9 items-center gap-1 rounded-md text-[15px] text-fg transition-colors duration-150 hover:text-link"
             >
               Watch the recording
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
@@ -86,7 +86,7 @@ function PerformanceRow({
         </div>
 
         {perf.image && (
-          <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-xl border border-hairline bg-ink-850 md:col-span-1">
+          <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-xl border border-hairline bg-surface md:col-span-1">
             <Image
               src={urlFor(perf.image).width(600).url()}
               alt={perf.title}
@@ -134,7 +134,7 @@ export default async function PerformancesPage() {
       />
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-20 md:px-8">
-        <h2 className="border-b border-hairline-strong pb-3 text-2xl">
+        <h2 className="border-b border-hairline-strong pb-3 text-[28px]">
           Upcoming
         </h2>
         {upcoming.length > 0 ? (
@@ -144,7 +144,7 @@ export default async function PerformancesPage() {
             ))}
           </ol>
         ) : (
-          <p className="py-8 text-paper-2">
+          <p className="py-8 text-fg-2">
             {failed
               ? "The calendar is being updated. Check back soon."
               : "Nothing on the calendar right now. New dates are announced on Instagram."}
@@ -153,7 +153,7 @@ export default async function PerformancesPage() {
 
         {past.length > 0 && (
           <>
-            <h2 className="mt-16 border-b border-hairline-strong pb-3 text-2xl">
+            <h2 className="mt-16 border-b border-hairline-strong pb-3 text-[28px]">
               Past
             </h2>
             <ol className="[&_article]:opacity-80">
@@ -166,13 +166,13 @@ export default async function PerformancesPage() {
       </section>
 
       {/* Booking */}
-      <section id="book" className="border-t border-hairline bg-ink-950">
+      <section id="book" className="border-t border-hairline bg-deep">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 md:grid-cols-[5fr_7fr] md:gap-16 md:px-8 md:py-24">
           <div>
-            <h2 className="text-3xl leading-[1.15] tracking-[-0.02em] md:text-4xl">
+            <h2 className="text-[34px] leading-[1.05] md:text-5xl">
               Hire us
             </h2>
-            <p className="mt-4 max-w-sm leading-7 text-paper-2">
+            <p className="mt-4 max-w-sm leading-7 text-fg-2">
               Weddings, alumni events, parties and concerts. Tell us about the
               event and we&apos;ll get back to you by email.
             </p>

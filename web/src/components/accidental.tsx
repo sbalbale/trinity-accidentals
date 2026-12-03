@@ -15,7 +15,7 @@ export function Sharp({
   return (
     <svg
       viewBox="0 0 12 16"
-      className={cn("inline-block h-4 w-3 shrink-0 text-gold", className)}
+      className={cn("inline-block h-4 w-3 shrink-0 text-glyph", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
@@ -31,7 +31,7 @@ export function Sharp({
   );
 }
 
-/** Shared page header: serif title, optional lead and a mono meta line */
+/** Shared page header: title on the left, lead on the right, like a program spread */
 export function PageHeader({
   title,
   lead,
@@ -44,19 +44,23 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="rise-in mx-auto w-full max-w-6xl px-6 pb-12 pt-16 md:px-8 md:pb-16 md:pt-24">
-      {meta && (
-        <p className="mb-4 font-mono text-xs text-paper-3">{meta}</p>
-      )}
-      <h1 className="max-w-3xl text-4xl leading-[1.1] tracking-[-0.02em] md:text-5xl">
-        {title}
-      </h1>
-      {lead && (
-        <div className="mt-4 max-w-xl text-lg leading-7 text-paper-2">
-          {lead}
+    <header className="rise-in mx-auto grid w-full max-w-6xl gap-4 px-6 pb-12 pt-16 md:grid-cols-[5fr_7fr] md:items-end md:gap-16 md:px-8 md:pb-16 md:pt-24">
+      <div>
+        {meta && <p className="mb-3 font-mono text-xs text-fg-3">{meta}</p>}
+        <h1 className="text-[40px] leading-[1.04] tracking-[-0.01em] md:text-[52px]">
+          {title}
+        </h1>
+      </div>
+      {(lead || children) && (
+        <div>
+          {lead && (
+            <div className="max-w-xl text-[17px] leading-7 text-fg-2">
+              {lead}
+            </div>
+          )}
+          {children}
         </div>
       )}
-      {children}
     </header>
   );
 }

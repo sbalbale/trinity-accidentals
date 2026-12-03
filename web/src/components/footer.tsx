@@ -1,5 +1,6 @@
 import { getFooter, FooterData } from "@/lib/sanity";
 import Link from "next/link";
+import { Crest } from "@/components/crest";
 import {
   FaFacebook,
   FaInstagram,
@@ -49,7 +50,7 @@ export async function Footer() {
   const tagline = footerData?.tagline || "Singing at Trinity since 1993";
 
   return (
-    <footer className="relative mt-auto border-t border-hairline bg-ink-950 text-paper-3">
+    <footer className="relative mt-auto bg-oxblood text-cream-3">
       {/* iOS Safari overscroll color */}
       <div
         style={{
@@ -65,13 +66,18 @@ export async function Footer() {
         }}
         aria-hidden="true"
       >
-        <div className="h-[100vh] w-full bg-ink-950" />
+        <div className="h-[100vh] w-full bg-oxblood" />
       </div>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-8">
-        <div className="space-y-1">
-          <p className="font-serif text-[17px] text-paper">{tagline}</p>
-          <p className="font-mono text-xs">{copyrightText}</p>
+        <div>
+          <Crest
+            variant="wordmark"
+            className="h-[18px] w-[186px] text-cream"
+            title="Accidentals"
+          />
+          <p className="mt-3 text-sm text-cream-2">{tagline}</p>
+          <p className="mt-1 font-mono text-xs">{copyrightText}</p>
         </div>
 
         {footerData?.socialLinks && footerData.socialLinks.length > 0 && (
@@ -87,9 +93,9 @@ export async function Footer() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-9 items-center gap-2 rounded-md px-3 text-sm text-paper-2 transition-colors duration-150 hover:bg-ink-800 hover:text-paper"
+                    className="flex h-9 items-center gap-2 rounded-md px-3 text-sm text-cream-2 transition-colors duration-150 hover:bg-cream/10 hover:text-cream"
                   >
-                    <Icon className="h-4 w-4 text-paper-3" aria-hidden />
+                    <Icon className="h-4 w-4 text-cream-3" aria-hidden />
                     {label}
                   </Link>
                 </li>

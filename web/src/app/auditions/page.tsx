@@ -72,7 +72,7 @@ export default async function AuditionsPage() {
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
         <div className="grid gap-6 md:grid-cols-[5fr_7fr] md:gap-16">
-          <h2 className="text-2xl md:pt-4">Questions we get every semester</h2>
+          <h2 className="text-[30px] leading-tight md:pt-3">Questions we get every semester</h2>
           <div>
             {faqs.map((faq, index) => (
               <FAQItem
@@ -85,9 +85,9 @@ export default async function AuditionsPage() {
         </div>
       </section>
 
-      <section className="border-t border-hairline bg-ink-950">
+      <section className="border-t border-hairline bg-deep">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between md:px-8">
-          <h2 className="text-3xl tracking-[-0.02em]">Ready to sing for us</h2>
+          <h2 className="text-[34px] leading-tight">Ready to sing for us</h2>
           {SignUp}
         </div>
       </section>

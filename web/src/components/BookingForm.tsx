@@ -20,9 +20,9 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="font-normal text-paper-2">
+      <Label htmlFor={id} className="font-normal text-fg-2">
         {label}
-        {optional && <span className="text-paper-3">Optional</span>}
+        {optional && <span className="text-fg-3">Optional</span>}
       </Label>
       {children}
     </div>
@@ -52,9 +52,9 @@ export default function BookingForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-hairline bg-ink-850 p-6 md:p-8">
-        <h3 className="text-2xl">Request sent</h3>
-        <p className="mt-2 leading-7 text-paper-2">
+      <div className="rounded-2xl border border-hairline bg-surface p-6 md:p-8">
+        <h3 className="text-[28px]">Request sent</h3>
+        <p className="mt-2 leading-7 text-fg-2">
           Thanks for thinking of us. We&apos;ll reply by email to talk through
           the details.
         </p>
@@ -72,7 +72,7 @@ export default function BookingForm() {
   return (
     <form
       action={handleSubmit}
-      className="rounded-2xl border border-hairline bg-ink-850 p-6 md:p-8"
+      className="rounded-2xl border border-hairline bg-surface p-6 md:p-8"
     >
       <div className="grid gap-5 md:grid-cols-2">
         <Field id="name" label="Name or organization">
@@ -119,14 +119,14 @@ export default function BookingForm() {
       {status === "error" && (
         <p
           role="alert"
-          className="mt-5 rounded-lg border border-negative/30 bg-negative/10 px-4 py-3 text-sm text-paper"
+          className="mt-5 rounded-lg border border-negative/30 bg-negative/10 px-4 py-3 text-sm text-fg"
         >
           {errorMessage || "Something went wrong. Please try again."}
         </p>
       )}
 
       <div className="mt-6 flex items-center justify-between gap-4">
-        <p className="text-sm text-paper-3">We reply by email</p>
+        <p className="text-sm text-fg-3">We reply by email</p>
         <Button type="submit" size="lg" disabled={status === "submitting"}>
           {status === "submitting" ? "Sending…" : "Send request"}
         </Button>
