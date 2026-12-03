@@ -5,9 +5,31 @@ import { sendBookingEmail } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-
 import { Label } from "@/components/ui/label";
 
+function Field({
+  id,
+  label,
+  optional,
+  children,
+}: {
+  id: string;
+  label: string;
+  optional?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id} className="font-normal text-fg-2">
+        {label}
+        {optional && <span className="text-fg-3">Optional</span>}
+      </Label>
+      {children}
+    </div>
+  );
+}
+
+/** Booking request form, shared by Performances and Contact */
 export default function BookingForm() {
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -30,18 +52,16 @@ export default function BookingForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-card border border-green-500/30 rounded-lg p-8 text-center">
-        <h3 className="text-2xl font-serif font-bold text-green-400 mb-4">
-          Request Sent!
-        </h3>
-        <p className="text-foreground/80">
-          Thank you for your interest. We will get back to you shortly to
-          discuss your event.
+      <div className="rounded-2xl border border-hairline bg-surface p-6 md:p-8">
+        <h3 className="text-[28px]">Request sent</h3>
+        <p className="mt-2 leading-7 text-fg-2">
+          Thanks for thinking of us. We&apos;ll reply by email to talk through
+          the details.
         </p>
         <Button
-          variant="link"
+          variant="outline"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-primary hover:text-primary/80"
+          className="mt-6"
         >
           Send another request
         </Button>
@@ -52,95 +72,63 @@ export default function BookingForm() {
   return (
     <form
       action={handleSubmit}
-      className="bg-card rounded-lg shadow-xl p-8 border border-border"
+      className="rounded-2xl border border-hairline bg-surface p-6 md:p-8"
     >
-      <h3 className="text-2xl font-serif font-bold text-foreground mb-6">
-        Book the Accidentals
-      </h3>
+      <div className="grid gap-5 md:grid-cols-2">
+        <Field id="name" label="Name or organization">
+          <Input type="text" id="name" name="name" required autoComplete="name" />
+        </Field>
 
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <Label htmlFor="name" className="text-foreground">
-              Name / Organization
-            </Label>
-            <Input
-              type="text"
-              id="name"
-              name="name"
-              required
-              className="bg-background border-input text-foreground placeholder:text-muted-foreground focus:border-ring"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="email" className="text-foreground">
-              Email Address
-            </Label>
-            <Input
-              type="email"
-              id="email"
-              name="email"
-              required
-              className="bg-background border-input text-foreground placeholder:text-muted-foreground focus:border-ring"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <Label htmlFor="eventType" className="text-foreground">
-              Event Type
-            </Label>
-            <Input
-              type="text"
-              id="eventType"
-              name="eventType"
-              required
-              placeholder="e.g., Wedding, Corporate Event, Concert"
-              className="bg-background border-input text-foreground placeholder:text-muted-foreground focus:border-ring"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="date" className="text-foreground">
-              Date
-            </Label>
-            <Input
-              type="date"
-              id="date"
-              name="date"
-              required
-              className="bg-background border-input text-foreground placeholder:text-muted-foreground focus:border-ring"
-            />
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="details" className="text-foreground">
-            Additional Details
-          </Label>
-          <Textarea
-            id="details"
-            name="details"
-            rows={4}
-            className="bg-background border-input text-foreground placeholder:text-muted-foreground focus:border-ring"
-            placeholder="Tell us more about your event..."
+        <Field id="email" label="Email">
+          <Input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autoComplete="email"
           />
+        </Field>
+
+        <Field id="eventType" label="Event">
+          <Input
+            type="text"
+            id="eventType"
+            name="eventType"
+            required
+            placeholder="Wedding, reunion, concert"
+          />
+        </Field>
+
+        <Field id="date" label="Date">
+          <Input type="date" id="date" name="date" required className="[color-scheme:dark]" />
+        </Field>
+
+        <div className="md:col-span-2">
+          <Field id="details" label="Details" optional>
+            <Textarea
+              id="details"
+              name="details"
+              rows={4}
+              placeholder="Venue, timing, how many songs"
+              className="min-h-28"
+            />
+          </Field>
         </div>
+      </div>
 
-        {status === "error" && (
-          <div className="text-red-400 text-sm bg-red-900/20 p-3 rounded-md border border-red-500/20">
-            {errorMessage || "Something went wrong. Please try again."}
-          </div>
-        )}
-
-        <Button
-          type="submit"
-          disabled={status === "submitting"}
-          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold py-6 text-lg"
+      {status === "error" && (
+        <p
+          role="alert"
+          className="mt-5 rounded-lg border border-negative/30 bg-negative/10 px-4 py-3 text-sm text-fg"
         >
-          {status === "submitting" ? "Sending..." : "Submit Request"}
+          {errorMessage || "Something went wrong. Please try again."}
+        </p>
+      )}
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <p className="text-sm text-fg-3">We reply by email</p>
+        <Button type="submit" size="lg" disabled={status === "submitting"}>
+          {status === "submitting" ? "Sending…" : "Send request"}
         </Button>
       </div>
     </form>

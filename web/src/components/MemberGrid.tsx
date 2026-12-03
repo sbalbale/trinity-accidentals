@@ -9,10 +9,12 @@ interface MemberGridProps {
 
 export default function MemberGrid({ members }: MemberGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
       {members.map((member) => (
-        <MemberCard key={member._id} member={member} />
+        <li key={member._id}>
+          <MemberCard member={member} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

@@ -1,5 +1,9 @@
-import type { Metadata } from "next";
-import { Merriweather, Open_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Cormorant_Garamond,
+  Instrument_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -8,22 +12,37 @@ import { Analytics } from "@vercel/analytics/next";
 import { NavbarWrapper } from "@/components/navbar-wrapper";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "@/components/theme-provider";
 
-const merriweather = Merriweather({
-  weight: ["300", "400", "700", "900"],
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-merriweather",
+  weight: ["500", "600"],
+  variable: "--font-cormorant",
+  display: "swap",
 });
 
-const openSans = Open_Sans({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  weight: ["400", "500", "600"],
+  variable: "--font-instrument",
+  display: "swap",
 });
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-mono-face",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#4d1506",
+};
 
 export const metadata: Metadata = {
-  title: "Trinity College Accidentals | Digital Heritage Platform",
+  title: "The Trinity College Accidentals",
   description:
-    "The official Digital Heritage archive for the Trinity College Accidentals - preserving 30 years of a cappella excellence.",
+    "Trinity College's all-male a cappella group, singing in Hartford since 1993. Repertoire, members, performances, bookings and auditions.",
 };
 
 export default function RootLayout({
@@ -32,15 +51,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`h-full ${cormorant.variable} ${instrument.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <body
-        className={`${openSans.variable} ${merriweather.variable} font-sans antialiased bg-background text-foreground flex flex-col min-h-[100vh] supports-[min-height:-webkit-fill-available]:min-h-[-webkit-fill-available]`}
+        className="font-sans antialiased bg-background text-foreground flex flex-col min-h-[100vh] supports-[min-height:-webkit-fill-available]:min-h-[-webkit-fill-available]"
         suppressHydrationWarning
       >
-        <NavbarWrapper />
-        <div className="flex-grow flex flex-col bg-background">{children}</div>
-        <Footer />
-        <Toaster />
+        <ThemeProvider>
+          <NavbarWrapper />
+          <div className="flex-grow flex flex-col">{children}</div>
+          <Footer />
+          <Toaster />
+        </ThemeProvider>
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ""} />
         <SpeedInsights />
         <Analytics />

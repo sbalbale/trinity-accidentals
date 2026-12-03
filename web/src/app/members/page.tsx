@@ -1,42 +1,46 @@
 import { getMembers, Member } from "@/lib/sanity";
-
 import MemberGrid from "@/components/MemberGrid";
+import { PageHeader } from "@/components/accidental";
 
 export const revalidate = 60;
 
+const PART_ORDER = ["Tenor 1", "Tenor 2", "Baritone", "Bass"];
+
 export default async function MembersPage() {
-  // Fetch members on the server side
   let members: Member[] = [];
-  let error: string | null = null;
+  let failed = false;
   try {
     members = await getMembers();
   } catch (e) {
-    error = e instanceof Error ? e.message : "Failed to fetch members";
+    failed = true;
     console.error("Error fetching members:", e);
   }
 
+  const parts = PART_ORDER.map((part) => ({
+    part,
+    count: members.filter((m) => m.voicePart === part).length,
+  })).filter((p) => p.count > 0);
+
   return (
-    <section className="py-20 bg-background flex-grow">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Meet the Brothers
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Our talented ensemble of singers, each bringing their unique voice
-            and energy to the group.
+    <main className="flex-grow">
+      <PageHeader
+        title="The current group"
+        lead="Seniors to first-years, tenor to bass. Open a profile to read more about each singer."
+        meta={
+          parts.length > 0
+            ? parts.map((p) => `${p.count} ${p.part}`).join(" · ")
+            : undefined
+        }
+      />
+
+      <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
+        {(failed || members.length === 0) && (
+          <p className="rounded-xl border border-hairline bg-surface px-6 py-5 text-fg-2">
+            The member list is being updated. Check back soon.
           </p>
-        </div>
-
-        {error && (
-          <div className="text-center text-red-400 mb-8">
-            Error loading members: {error}
-          </div>
         )}
-
-        {/* Use client component for grid and modal */}
         <MemberGrid members={members} />
-      </div>
-    </section>
+      </section>
+    </main>
   );
 }

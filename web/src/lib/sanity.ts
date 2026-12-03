@@ -1,6 +1,8 @@
 import { createClient, groq } from "next-sanity";
-import imageUrlBuilder from "@sanity/image-url";
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
+import {
+  createImageUrlBuilder,
+  type SanityImageSource,
+} from "@sanity/image-url";
 
 export const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -10,7 +12,7 @@ export const client = createClient({
 });
 
 // Initialize the image builder
-const builder = imageUrlBuilder(client);
+const builder = createImageUrlBuilder(client);
 
 // Helper to build image URLs
 export const urlFor = (source: SanityImageSource) => {

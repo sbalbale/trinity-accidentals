@@ -1,9 +1,11 @@
 import FAQItem from "@/components/FAQItem";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { getAuditionInfo, Audition } from "@/lib/sanity";
 import { PortableText } from "@portabletext/react";
 import { portableTextComponents } from "@/components/portable-text";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/accidental";
 
 export const revalidate = 60;
 
@@ -33,16 +35,27 @@ export default async function AuditionsPage() {
   ];
 
   const faqs = auditionInfo?.faqs || fallbackFaqs;
+  const signupLink = auditionInfo?.signupLink;
+
+  const SignUp = signupLink ? (
+    <Button asChild size="lg">
+      <Link href={signupLink} target="_blank" rel="noopener noreferrer">
+        Sign up for auditions
+        <ArrowUpRight strokeWidth={1.5} />
+      </Link>
+    </Button>
+  ) : (
+    <Button asChild size="lg" variant="outline">
+      <Link href="/contact">Ask about auditions</Link>
+    </Button>
+  );
 
   return (
     <main className="flex-grow">
-      {/* Hero Section */}
-      <section className="py-20 bg-background text-foreground text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-6">
-            {auditionInfo?.title || "Join the Brotherhood"}
-          </h1>
-          <div className="text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto">
+      <PageHeader
+        title={auditionInfo?.title || "Join the Brotherhood"}
+        lead={
+          <div className="[&_p:last-child]:mb-0">
             {auditionInfo?.description ? (
               <PortableText
                 value={auditionInfo.description}
@@ -52,16 +65,15 @@ export default async function AuditionsPage() {
               <p>Auditions are held at the beginning of every semester.</p>
             )}
           </div>
-        </div>
-      </section>
+        }
+      >
+        <div className="mt-8">{SignUp}</div>
+      </PageHeader>
 
-      {/* FAQ Section */}
-      <section className="py-16 bg-muted">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="font-serif text-3xl font-bold text-foreground mb-8 text-center">
-            Frequently Asked Questions
-          </h2>
-          <div className="bg-card rounded-lg shadow-md p-8 border border-border">
+      <section className="mx-auto w-full max-w-6xl px-6 pb-24 md:px-8">
+        <div className="grid gap-6 md:grid-cols-[5fr_7fr] md:gap-16">
+          <h2 className="text-[30px] leading-tight md:pt-3">Questions we get every semester</h2>
+          <div>
             {faqs.map((faq, index) => (
               <FAQItem
                 key={index}
@@ -73,28 +85,10 @@ export default async function AuditionsPage() {
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="py-20 bg-background text-center">
-        <div className="container mx-auto px-4">
-          <h2 className="font-serif text-3xl font-bold text-foreground mb-6">
-            Ready to Join Us?
-          </h2>
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xl px-12 py-8 h-auto rounded-lg shadow-xl"
-          >
-            <Link
-              href={
-                auditionInfo?.signupLink ||
-                "https://forms.google.com/placeholder"
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Sign Up for Auditions
-            </Link>
-          </Button>
+      <section className="border-t border-hairline bg-deep">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between md:px-8">
+          <h2 className="text-[34px] leading-tight">Ready to sing for us</h2>
+          {SignUp}
         </div>
       </section>
     </main>

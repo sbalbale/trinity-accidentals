@@ -1,7 +1,12 @@
-import { getNavbar } from "@/lib/sanity";
+import { getNavbar, NavbarData } from "@/lib/sanity";
 import { Navigation } from "./navigation";
 
 export async function NavbarWrapper() {
-  const data = await getNavbar();
+  let data: NavbarData | null = null;
+  try {
+    data = await getNavbar();
+  } catch (e) {
+    console.error("Error fetching navbar:", e);
+  }
   return <Navigation data={data} />;
 }

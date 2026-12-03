@@ -3,126 +3,124 @@
 @plugin "tailwindcss-animate";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Trinity College Accidentals
+ * Direction: the crest on its maroon field, then a concert program on cream paper.
+ * Oxblood #4d1506 comes from the group's logo. Gold is the one accent.
+ * Redesign pass based on unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+ */
+
 :root {
-  /* Trinity College Accidentals - Dark Mode Enforced */
+  /* Brand: identical in both themes */
+  --oxblood: #4d1506;
+  --oxblood-2: #62200e;
+  --cream: #f1e6d6;
+  --cream-2: #d8c6b3;
+  --cream-3: #c3a58a;
+  --gold: #d9a93a;
+  --gold-hover: #e5b84e;
 
-  /* Palette - Text */
-  --text-50: #100a0b;
-  --text-100: #1f1415;
-  --text-200: #3e282a;
-  --text-300: #5d3c40;
-  --text-400: #7c5055;
-  --text-500: #9c636a;
-  --text-600: #af8388;
-  --text-700: #c3a2a6;
-  --text-800: #d7c1c3;
-  --text-900: #ebe0e1;
-  --text-950: #f5eff0;
+  /* Paper (light theme) */
+  --deep: #ece3d4;
+  --page: #f6f0e5;
+  --surface: #fbf8f1;
+  --raised: #efe6d7;
+  --raised-2: #e6dbc9;
 
-  /* Palette - Background */
-  --background-50: #160305;
-  --background-100: #2d060a;
-  --background-200: #590d14;
-  --background-300: #86131f;
-  --background-400: #b31929;
-  --background-500: #df2033;
-  --background-600: #e64c5c;
-  --background-700: #ec7985;
-  --background-800: #f2a6ad;
-  --background-900: #f9d2d6;
-  --background-950: #fce9eb;
+  --fg: #2b120b;
+  --fg-2: #5c4437;
+  --fg-3: #76645a;
 
-  /* Palette - Primary (formerly Accent - Yellow) */
-  --primary-50: #181402;
-  --primary-100: #302803;
-  --primary-200: #605106;
-  --primary-300: #907909;
-  --primary-400: #c0a20c;
-  --primary-500: #f0ca0f;
-  --primary-600: #f3d53f;
-  --primary-700: #f6df6f;
-  --primary-800: #f9ea9f;
-  --primary-900: #fcf4cf;
-  --primary-950: #fdfae7;
+  --accent: var(--oxblood);
+  --accent-hover: var(--oxblood-2);
+  --on-accent: #f6f0e5;
+  --glyph: #a97b1f;
+  --link: var(--oxblood);
 
-  /* Palette - Secondary (formerly Accent - Blue) */
-  --secondary-50: #0a0b10;
-  --secondary-100: #131520;
-  --secondary-200: #262b40;
-  --secondary-300: #394060;
-  --secondary-400: #4d5680;
-  --secondary-500: #606b9f;
-  --secondary-600: #8089b3;
-  --secondary-700: #9fa6c6;
-  --secondary-800: #bfc4d9;
-  --secondary-900: #dfe1ec;
-  --secondary-950: #eff0f5;
+  --hairline: rgb(43 18 11 / 0.1);
+  --hairline-strong: rgb(43 18 11 / 0.18);
 
-  /* Palette - Accent (formerly Secondary - Red) */
-  --accent-50: #10090a;
-  --accent-100: #211213;
-  --accent-200: #422427;
-  --accent-300: #63363a;
-  --accent-400: #84484d;
-  --accent-500: #a45b61;
-  --accent-600: #b77b80;
-  --accent-700: #c99ca0;
-  --accent-800: #dbbdc0;
-  --accent-900: #eddedf;
-  --accent-950: #f6efef;
+  --negative: #b42318;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Semantic Mappings */
-  --background: var(--background-50);
-  --foreground: var(--text-950);
-
-  --card: var(--background-100);
-  --card-foreground: var(--text-950);
-
-  --popover: var(--background-50);
-  --popover-foreground: var(--text-950);
-
-  --primary: var(--primary-500);
-  --primary-foreground: var(--background-50);
-
-  --secondary: var(--secondary-200);
-  --secondary-foreground: var(--secondary-900);
-
-  --muted: var(--text-100);
-  --muted-foreground: var(--text-900);
-
-  --accent: var(--accent-200);
-  --accent-foreground: var(--accent-900);
-
-  --destructive: #ef4444;
+  /* shadcn ui mappings */
+  --background: var(--page);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--fg);
+  --muted: var(--deep);
+  --muted-foreground: var(--fg-3);
+  --accent-ui: var(--raised);
+  --destructive: var(--negative);
   --destructive-foreground: #ffffff;
-
-  --border: var(--text-200);
-  --input: var(--text-200);
-  --ring: var(--primary-500);
-
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--gold);
   --radius: 0.625rem;
-
-  /* Sidebar */
-  --sidebar: var(--background-50);
-  --sidebar-foreground: var(--text-950);
-  --sidebar-primary: var(--primary-500);
-  --sidebar-primary-foreground: var(--primary-950);
-  --sidebar-accent: var(--accent-200);
-  --sidebar-accent-foreground: var(--accent-900);
-  --sidebar-border: var(--text-200);
-  --sidebar-ring: var(--primary-500);
-
-  /* Charts */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
 }
 
-@theme {
-  --font-heading: Merriweather, serif;
-  --font-body: "Open Sans", sans-serif;
+/* Night: the crest field stays, the paper goes dark */
+.dark {
+  --deep: #100605;
+  --page: #150a07;
+  --surface: #1e0f0b;
+  --raised: #2a1611;
+  --raised-2: #361d16;
+
+  --fg: #f1e6d6;
+  --fg-2: #c3b19f;
+  --fg-3: #9d8b7e;
+
+  --accent: var(--gold);
+  --accent-hover: var(--gold-hover);
+  --on-accent: #1a0c09;
+  --glyph: var(--gold);
+  --link: var(--gold-hover);
+
+  --hairline: rgb(241 230 214 / 0.09);
+  --hairline-strong: rgb(241 230 214 / 0.16);
+
+  --negative: #e5484d;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  --color-oxblood: var(--oxblood);
+  --color-oxblood-2: var(--oxblood-2);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-cream-3: var(--cream-3);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+
+  --color-deep: var(--deep);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-raised-2: var(--raised-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-glyph: var(--glyph);
+  --color-link: var(--link);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-negative: var(--negative);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -136,36 +134,20 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent-ui);
+  --color-accent-foreground: var(--fg);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --color-gold: #f3d84a;
-  --color-navy: #07294b;
+  --ease-out: var(--ease);
 }
 
 @layer base {
@@ -173,16 +155,65 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    color-scheme: light;
+    background: var(--page);
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-page text-fg font-sans;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-heading;
+  h4 {
+    @apply font-serif font-semibold text-fg;
+    text-wrap: balance;
+    font-variant-numeric: lining-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(217 169 58 / 0.3);
+  }
+}
+
+/* One entrance per page: a short fade and rise for the main content */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 480ms var(--ease) both;
+}
+.rise-in-2 {
+  animation: rise-in 480ms var(--ease) 60ms both;
+}
+.rise-in-3 {
+  animation: rise-in 480ms var(--ease) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .rise-in-2,
+  .rise-in-3 {
+    animation: none;
   }
 }

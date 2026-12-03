@@ -13,5 +13,8 @@
     "deploy:studio": "npm --workspace accidentals-content-hub run deploy",
     "vercel-build": "npm --workspace web run build"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.12"
+  }
 }

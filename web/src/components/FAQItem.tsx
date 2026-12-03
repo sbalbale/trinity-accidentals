@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FAQItemProps {
   question: string;
@@ -10,24 +11,33 @@ interface FAQItemProps {
 
 export default function FAQItem({ question, answer }: FAQItemProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const panelId = useId();
 
   return (
-    <div className="border-b border-border last:border-0 py-4">
+    <div className="border-b border-hairline last:border-0">
       <button
-        className="w-full flex justify-between items-center text-left focus:outline-none group"
+        type="button"
+        className="group flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-controls={panelId}
       >
-        <span className="text-lg font-bold text-card-foreground group-hover:text-primary transition-colors">
+        <span className="text-[17px] text-fg transition-colors duration-150 group-hover:text-link">
           {question}
         </span>
-        {isOpen ? (
-          <ChevronUp className="w-5 h-5 text-primary" />
-        ) : (
-          <ChevronDown className="w-5 h-5 text-muted-foreground group-hover:text-primary" />
-        )}
+        <ChevronDown
+          className={cn(
+            "h-[18px] w-[18px] shrink-0 text-fg-3 transition-transform duration-200 ease-out",
+            isOpen && "rotate-180"
+          )}
+          strokeWidth={1.5}
+        />
       </button>
       {isOpen && (
-        <div className="mt-2 text-muted-foreground leading-relaxed">
+        <div
+          id={panelId}
+          className="-mt-1 max-w-2xl pb-5 leading-7 text-fg-2 animate-in fade-in slide-in-from-top-1 duration-200"
+        >
           {answer}
         </div>
       )}
